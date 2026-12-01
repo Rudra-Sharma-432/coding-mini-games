@@ -1,160 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>001 - Aim Trainer | mini-games</title>
-    <link rel="stylesheet" href="brief.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>001 - Aim Trainer | mini-games</title>
+<link rel="stylesheet" href="../../shared/theme.css">
 </head>
 <body>
+<nav class="topbar" aria-label="Site">
+  <a class="brand" href="../../">mini-games</a>
+  <a class="current" href="./" aria-current="page">Challenge</a>
+  <a href="solution/">Solution demo</a>
+  <a href="solution-guide/">Solution guide</a>
+</nav>
 
-    <header>
-        <div class="nav-left">
-            <a href="../../" class="brand">mini-games</a>
-            <span class="crumb">/ web / 01_aim-trainer</span>
-        </div>
-        <span class="policy-badge">No AI / LLM Allowed</span>
-    </header>
+<div class="container">
+  <p class="crumbs"><a href="../../">mini-games</a> / web / 01_aim-trainer</p>
+  <div class="note danger"><b>No AI / LLM allowed</b>Use Google Search and official documentation only.</div>
 
-    <main>
-        <!-- Problem Header -->
-        <section class="problem-header">
-            <div class="meta-tags">
-                <span class="tag id">PROBLEM 001</span>
-                <span class="tag easy">Easy</span>
-                <span class="tag stack">HTML · CSS · JavaScript</span>
-            </div>
-            <h1>Aim Trainer</h1>
-            <p class="subtitle">Measure reaction speed and pointer accuracy using DOM manipulation and coordinate math.</p>
-        </section>
+  <div class="meta"><span class="tag">Problem 001</span><span class="tag easy">Easy</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+  <h1>Aim Trainer</h1>
+  <p class="lead">Measure reaction speed and pointer accuracy using DOM manipulation and coordinate math.</p>
 
-        <!-- Problem Statement -->
-        <section class="doc-section">
-            <h2>1. Problem Statement</h2>
-            <p>
-                Create a browser-based Aim Trainer where a circular target spawns at random positions inside a fixed-size playing arena. Each time the player clicks the target, it immediately relocates to a new valid position until <strong>20 targets</strong> are hit.
-            </p>
-        </section>
+  <section>
+    <h2><span class="n">1</span>Problem Statement</h2>
+    <p>Create a browser-based Aim Trainer where a circular target spawns at random positions inside a fixed-size playing arena. Each time the player clicks the target, it immediately relocates to a new valid position until <b>20 targets</b> are hit.</p>
+  </section>
 
-        <!-- Visual Reference -->
-        <section class="doc-section">
-            <h2>2. Reference Example</h2>
-            <p>
-                Your game should work similarly to the
-                <a href="https://humanbenchmark.com/tests/aim" target="_blank" rel="noopener" class="inline-link">Human Benchmark Aim Trainer ↗</a>:
-                click targets in sequence, track remaining targets, and show the average time per target (in ms) at the end.
-            </p>
+  <section>
+    <h2><span class="n">2</span>Reference Example</h2>
+    <p>Your game should work similarly to the <a href="https://humanbenchmark.com/tests/aim" target="_blank" rel="noopener">Human Benchmark Aim Trainer ↗</a>: click targets in sequence, track remaining targets, and show the average time per target (in ms) at the end.</p>
+    <img src="assets/reference.png" alt="Human Benchmark Aim Trainer reference screenshot" style="max-width:100%;border:1px solid var(--line);border-radius:8px">
+  </section>
 
-            <figure class="reference-box">
-                <img src="./assets/reference.png" alt="Human Benchmark Aim Trainer reference screenshot">
-                <figcaption>
-                    Reference: <a href="https://humanbenchmark.com/tests/aim" target="_blank" rel="noopener">humanbenchmark.com/tests/aim ↗</a>
-                    — place your screenshot at <code>web/01_aim-trainer/assets/reference.png</code>
-                </figcaption>
-            </figure>
-        </section>
+  <section>
+    <h2><span class="n">3</span>Functional Requirements</h2>
+    <p id="progress-text">0 / 7 completed</p>
+    <div class="progress"><i></i></div>
+    <p>Check off requirements as you implement them (saved automatically in your browser).</p>
+    <ul class="checklist">
+      <li><label><input type="checkbox"><span>Create a fixed-size game arena (e.g., <code>600px × 400px</code>) with <code>position: relative</code>.</span></label></li>
+      <li><label><input type="checkbox"><span>Render a circular target (e.g., <code>40px × 40px</code>, <code>border-radius: 50%</code>) using <code>position: absolute</code>.</span></label></li>
+      <li><label><input type="checkbox"><span>Move the target to a random position on click while keeping it strictly inside the arena boundaries.</span></label></li>
+      <li><label><input type="checkbox"><span>Track successful hits and stop the round after <b>20 hits</b>.</span></label></li>
+      <li><label><input type="checkbox"><span>Record timestamps with <code>performance.now()</code> to calculate average reaction time in milliseconds.</span></label></li>
+      <li><label><input type="checkbox"><span>Display total time and average reaction time when the round ends.</span></label></li>
+      <li><label><input type="checkbox"><span>Provide a <b>Restart</b> button that resets score, timer, and target position.</span></label></li>
+    </ul>
+  </section>
 
-        <!-- Interactive Requirements Checklist -->
-        <section class="doc-section">
-            <div class="section-header-row">
-                <h2>3. Functional Requirements</h2>
-                <span class="progress-text" id="req-progress">0 / 7 completed</span>
-            </div>
-            <p class="helper-note">Check off requirements as you implement them (saved automatically in your browser).</p>
+  <section>
+    <h2><span class="n">4</span>Constraints &amp; Rules</h2>
+    <ul>
+      <li>Use <b>vanilla HTML, CSS, and JavaScript</b> only.</li>
+      <li>No external libraries, frameworks, or canvas game engines.</li>
+      <li><b>Strict No-AI policy:</b> do not use ChatGPT, Gemini, Claude, or Copilot. Use Google Search and official documentation only.</li>
+    </ul>
+  </section>
 
-            <ul class="checklist" id="req-list">
-                <li>
-                    <label>
-                        <input type="checkbox" data-req="arena">
-                        <span>Create a fixed-size game arena (e.g., <code>600px × 400px</code>) with <code>position: relative</code>.</span>
-                    </label>
-                </li>
-                <li>
-                    <label>
-                        <input type="checkbox" data-req="target">
-                        <span>Render a circular target (e.g., <code>40px × 40px</code>, <code>border-radius: 50%</code>) using <code>position: absolute</code>.</span>
-                    </label>
-                </li>
-                <li>
-                    <label>
-                        <input type="checkbox" data-req="bounds">
-                        <span>Move the target to a random position on click while keeping it strictly inside the arena boundaries.</span>
-                    </label>
-                </li>
-                <li>
-                    <label>
-                        <input type="checkbox" data-req="count">
-                        <span>Track successful hits and stop the round after <strong>20 hits</strong>.</span>
-                    </label>
-                </li>
-                <li>
-                    <label>
-                        <input type="checkbox" data-req="time">
-                        <span>Record timestamps with <code>performance.now()</code> to calculate average reaction time in milliseconds.</span>
-                    </label>
-                </li>
-                <li>
-                    <label>
-                        <input type="checkbox" data-req="results">
-                        <span>Display total time and average reaction time when the round ends.</span>
-                    </label>
-                </li>
-                <li>
-                    <label>
-                        <input type="checkbox" data-req="restart">
-                        <span>Provide a <strong>Restart</strong> button that resets score, timer, and target position.</span>
-                    </label>
-                </li>
-            </ul>
-        </section>
+  <section>
+    <h2><span class="n">5</span>Bonus Challenges</h2>
+    <ul>
+      <li>Track missed clicks (clicks inside the arena that miss the target) and calculate an <b>Accuracy %</b>.</li>
+      <li>Add difficulty presets that change target diameter (Small <code>25px</code>, Medium <code>40px</code>, Large <code>60px</code>).</li>
+      <li>Persist the player's fastest average reaction time using <code>localStorage</code>.</li>
+    </ul>
+  </section>
 
-        <!-- Constraints -->
-        <section class="doc-section">
-            <h2>4. Constraints &amp; Rules</h2>
-            <ul class="plain-list">
-                <li>Use <strong>vanilla HTML, CSS, and JavaScript</strong> only.</li>
-                <li>No external libraries, frameworks, or canvas game engines.</li>
-                <li><strong>Strict No-AI Policy:</strong> Do not use ChatGPT, Gemini, Claude, or Copilot. Use Google Search and official documentation only.</li>
-            </ul>
-        </section>
+  <section>
+    <h2><span class="n">6</span>Allowed Research &amp; Search Queries</h2>
+    <p>Stuck? Click a query to copy it, then search Google or MDN.</p>
+    <div class="chips">
+      <button class="chip" type="button">JavaScript Math.random range min max MDN</button>
+      <button class="chip" type="button">JavaScript performance.now measure elapsed time MDN</button>
+      <button class="chip" type="button">CSS position relative and absolute inside container MDN</button>
+      <button class="chip" type="button">JavaScript addEventListener click event MDN</button>
+      <button class="chip" type="button">JavaScript element style top left px MDN</button>
+    </div>
+    <div class="links">
+      <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">MDN JavaScript Docs ↗</a>
+      <a href="https://javascript.info/" target="_blank" rel="noopener">JavaScript.info ↗</a>
+      <a href="https://www.w3schools.com/js/" target="_blank" rel="noopener">W3Schools JS Reference ↗</a>
+    </div>
+  </section>
 
-        <!-- Bonus Tasks -->
-        <section class="doc-section">
-            <h2>5. Bonus Challenges</h2>
-            <ul class="plain-list">
-                <li>Track missed clicks (clicks inside the arena that miss the target) and calculate an <strong>Accuracy %</strong>.</li>
-                <li>Add difficulty presets that change target diameter (e.g., Small <code>25px</code>, Medium <code>40px</code>, Large <code>60px</code>).</li>
-                <li>Persist the player's fastest average reaction time using <code>localStorage</code>.</li>
-            </ul>
-        </section>
-
-        <!-- Research & Google Search Queries -->
-        <section class="doc-section">
-            <h2>6. Allowed Research &amp; Search Queries</h2>
-            <p class="helper-note">Stuck? Click any search query below to copy it and look it up on Google or MDN:</p>
-
-            <div class="search-chips" id="search-chips">
-                <button type="button" class="chip" data-query="JavaScript Math.random range min max MDN">JavaScript Math.random range min max MDN</button><br>
-                <button type="button" class="chip" data-query="JavaScript performance.now measure elapsed time MDN">JavaScript performance.now measure elapsed time MDN</button><br>
-                <button type="button" class="chip" data-query="CSS position relative and absolute inside container MDN">CSS position relative and absolute inside container MDN</button><br>
-                <button type="button" class="chip" data-query="JavaScript addEventListener click event MDN">JavaScript addEventListener click event MDN</button><br>
-                <button type="button" class="chip" data-query="JavaScript element style top left px MDN">JavaScript element style top left px MDN</button>
-            </div>
-
-            <div class="doc-links">
-                <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">MDN JavaScript Docs ↗</a>
-                <a href="https://javascript.info/" target="_blank" rel="noopener">JavaScript.info ↗</a>
-                <a href="https://www.w3schools.com/js/" target="_blank" rel="noopener">W3Schools JS Reference ↗</a>
-            </div>
-        </section>
-
-        <!-- Footer Navigation -->
-        <footer class="doc-footer">
-            <a href="../../" class="btn secondary">← Back to Problem Set</a>
-            <a href="./solution/" class="btn primary" id="solution-btn">View Solution →</a>
-        </footer>
-    </main>
-
-    <script src="brief.js"></script>
+  <div class="pager">
+    <a href="../../">← Back to Problem Set</a>
+    <a href="solution/">View Solution →</a>
+  </div>
+</div>
+<script src="../../shared/site.js"></script>
 </body>
 </html>

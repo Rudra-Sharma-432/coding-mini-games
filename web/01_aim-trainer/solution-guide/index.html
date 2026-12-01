@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aim Trainer: Solution Guide | Coding Mini Games</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+</head>
+<body>
+
+<nav class="topbar" aria-label="Site">
+  <a class="brand" href="../../../">mini-games</a>
+  <a href="../">Challenge</a>
+  <a href="../solution/">Solution demo</a>
+  <a class="current" href="./" aria-current="page">Solution guide</a>
+</nav>
+
+<div class="layout">
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <a href="#overview">Overview</a>
+    <a href="#breakdown">Break it down</a>
+    <a href="#html">HTML structure</a>
+    <a href="#css">CSS</a>
+    <a href="#js-setup">JS: setup</a>
+    <a href="#start">Starting the game</a>
+    <a href="#random">Random position</a>
+    <a href="#click">Handling clicks</a>
+    <a href="#result">Time and result</a>
+    <a href="#flow">Full flow</a>
+    <a href="#improve">Limits and next steps</a>
+  </nav>
+
+  <main>
+    <div class="meta"><span class="tag">Challenge 01</span><span class="tag">HTML, CSS, JavaScript</span><span class="tag">Beginner</span></div>
+    <h1>Aim Trainer: Solution Guide</h1>
+    <p class="lead">How the solution works and why it is built this way. Try the challenge yourself first. If you are stuck, read one section at a time instead of copying the whole thing.</p>
+
+    <section id="overview">
+      <h2><span class="n">1</span>Overview</h2>
+      <p>The player clicks 30 targets as fast as possible. A circle appears at a random spot, every click moves it somewhere else, and at the end the game shows the total time and the average time per click.</p>
+      <p>You will practice: the DOM, events, <code>position</code> in CSS, <code>Math.random()</code>, and timing with <code>Date.now()</code>.</p>
+    </section>
+
+    <section id="breakdown">
+      <h2><span class="n">2</span>Break the problem into parts</h2>
+      <p>A big problem is easier as small ones. The game is three screens and one moving target:</p>
+      <div class="diagram">
+        <div><b>Menu</b><span>Title, rule, start button.</span></div>
+        <div><b>Game</b><span>Counter on top, play area below with the target.</span></div>
+        <div><b>Result</b><span>Total time and average per click.</span></div>
+      </div>
+      <p>Only one screen is visible at a time. The code needs to do four things: show and hide screens, move the target, count clicks, and measure time.</p>
+    </section>
+
+    <section id="html">
+      <h2><span class="n">3</span>HTML structure</h2>
+      <p>All three screens exist in the page from the start. JavaScript only switches which one is visible.</p>
+      <div class="code"><header><span>index.html</span><button type="button">Copy</button></header><pre>&lt;main&gt;
+  &lt;div id="menu"&gt;
+    &lt;h1&gt;AIM TRAINER&lt;/h1&gt;
+    &lt;p&gt;click 30 targets as fast as possible.&lt;/p&gt;
+    &lt;button onclick="start()"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div id="game" class="hidden"&gt;
+    &lt;div id="game-info"&gt;&lt;p&gt;Remaining 30&lt;/p&gt;&lt;/div&gt;
+    &lt;div id="game-area"&gt;
+      &lt;button class="target" onclick="targetClick()"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div id="result" class="hidden"&gt;
+    &lt;p&gt;...&lt;/p&gt;
+    &lt;p&gt;...&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</pre></div>
+      <ul>
+        <li><code>id</code> gives JavaScript a handle to each screen.</li>
+        <li><code>class="hidden"</code> keeps the game and result screens invisible at first.</li>
+        <li><code>onclick="..."</code> calls a JavaScript function when the button is clicked.</li>
+        <li>The two <code>&lt;p&gt;</code> tags in <code>#result</code> are empty slots that JavaScript fills in later.</li>
+      </ul>
+    </section>
+
+    <section id="css">
+      <h2><span class="n">4</span>CSS: three ideas that matter</h2>
+
+      <h3>Hiding screens</h3>
+      <div class="code"><header><span>style.css</span><button type="button">Copy</button></header><pre>.hidden {
+  display: none !important;
+}</pre></div>
+      <p><code>#game</code> uses <code>display: flex</code>, and an ID selector beats a class selector. <code>!important</code> makes sure <code>.hidden</code> still wins.</p>
+
+      <h3>Centering the menu and result boxes</h3>
+      <div class="code"><header><span>style.css</span><button type="button">Copy</button></header><pre>main { position: relative; height: 100vh; width: 100vw; }
+
+#menu, #result {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}</pre></div>
+      <p><code>top</code> and <code>left</code> at 50% put the box's top-left corner at the center. <code>translate(-50%, -50%)</code> then pulls the box back by half of its own size, so its middle sits at the center.</p>
+
+      <h3>Making the target movable</h3>
+      <div class="code"><header><span>style.css</span><button type="button">Copy</button></header><pre>#game-area { height: 100%; position: relative; }
+
+.target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+button { height: 100px; width: 100px; border-radius: 50%; }</pre></div>
+      <p>An <code>absolute</code> element is placed with <code>top</code> and <code>left</code> relative to the nearest <code>relative</code> parent, which is <code>#game-area</code>. That is what lets JavaScript put the target anywhere. The <code>translate</code> makes the coordinates point at the circle's <em>center</em>. <code>border-radius: 50%</code> turns the square button into a circle.</p>
+    </section>
+
+    <section id="js-setup">
+      <h2><span class="n">5</span>JavaScript: elements and state</h2>
+      <div class="code"><header><span>main.js</span><button type="button">Copy</button></header><pre>const menu   = document.getElementById("menu");
+const game   = document.getElementById("game");
+const result = document.getElementById("result");
+const target = document.querySelector(".target");
+const result_info = document.querySelectorAll("#result p");
+
+const game_area = document.getElementById("game-area");
+const game_info = document.querySelector("#game-info p");
+
+let click_remaining = 30;
+let start_time;
+let end_time;</pre></div>
+      <ul>
+        <li>The <code>const</code> lines find each element once, so the functions can reuse them.</li>
+        <li><code>querySelectorAll</code> returns a list, so <code>result_info[0]</code> is the first paragraph and <code>result_info[1]</code> the second.</li>
+        <li>The <code>let</code> lines are the game's state: how many clicks are left and when the game started.</li>
+      </ul>
+    </section>
+
+    <section id="start">
+      <h2><span class="n">6</span>Starting the game</h2>
+      <div class="code"><header><span>main.js</span><button type="button">Copy</button></header><pre>function start() {
+  menu.classList.add("hidden");
+  game.classList.remove("hidden");
+  result.classList.add("hidden");
+
+  start_time = Date.now();
+  updateLocation();
+}</pre></div>
+      <p>Switching screens is just adding or removing the <code>hidden</code> class. <code>Date.now()</code> returns the current time in milliseconds, and we store it so we can compare it with the end time later. Then the target gets its first random position.</p>
+    </section>
+
+    <section id="random">
+      <h2><span class="n">7</span>Random position</h2>
+      <div class="code"><header><span>main.js</span><button type="button">Copy</button></header><pre>function updateLocation() {
+  const radius = target.offsetWidth / 2;
+
+  const x = Math.random() * (game_area.offsetWidth  - target.offsetWidth)  + radius;
+  const y = Math.random() * (game_area.offsetHeight - target.offsetHeight) + radius;
+
+  target.style.left = x + "px";
+  target.style.top  = y + "px";
+}</pre></div>
+      <p><code>Math.random()</code> gives a number from 0 up to (but not including) 1. Multiplying it scales it to a range. Take the width as an example, with a play area 800px wide and a 100px target:</p>
+      <table>
+        <tr><th>Step</th><th>Value</th><th>Why</th></tr>
+        <tr><td>Usable range</td><td>800 - 100 = 700</td><td>The target's center must leave room for the circle on both sides.</td></tr>
+        <tr><td>Random part</td><td>0 to 700</td><td><code>Math.random() * 700</code></td></tr>
+        <tr><td>Shift by radius</td><td>50 to 750</td><td>The center is never closer than 50px (one radius) to an edge.</td></tr>
+      </table>
+      <p>Because of the <code>translate(-50%, -50%)</code> from the CSS, <code>x</code> and <code>y</code> are the circle's center, so the whole circle always stays inside the play area.</p>
+    </section>
+
+    <section id="click">
+      <h2><span class="n">8</span>Handling clicks</h2>
+      <div class="code"><header><span>main.js</span><button type="button">Copy</button></header><pre>function targetClick() {
+  click_remaining--;
+
+  if (click_remaining > 0) {
+    game_info.innerText = `Remaining ${click_remaining}`;
+  } else if (click_remaining == 0) {
+    game_info.innerText = `Remaining ${click_remaining}`;
+    showResult();
+  }
+
+  updateLocation();
+}</pre></div>
+      <p>Every click lowers the counter by one and updates the text. When it reaches 0 the game is over and <code>showResult()</code> runs. The target always moves afterwards, which is harmless because the game screen is hidden by then.</p>
+    </section>
+
+    <section id="result">
+      <h2><span class="n">9</span>Time and result</h2>
+      <div class="code"><header><span>main.js</span><button type="button">Copy</button></header><pre>function showResult() {
+  menu.classList.add("hidden");
+  game.classList.add("hidden");
+  result.classList.remove("hidden");
+
+  end_time = Date.now();
+  let total_time = end_time - start_time;   // milliseconds
+
+  result_info[0].innerText =
+    `clicked 30 target(s) in ${(total_time / 1000).toFixed(2)} seconds`;
+  result_info[1].innerText =
+    `average clicking speed : ${(total_time / 30).toFixed(2)} ms`;
+}</pre></div>
+      <ul>
+        <li><code>end_time - start_time</code> is the elapsed time in milliseconds.</li>
+        <li>Dividing by 1000 converts it to seconds. <code>.toFixed(2)</code> keeps two decimals.</li>
+        <li>Dividing the total by 30 gives the average time per target.</li>
+        <li>Template literals (backticks with <code>${...}</code>) put values inside text.</li>
+      </ul>
+    </section>
+
+    <section id="flow">
+      <h2><span class="n">10</span>The full flow</h2>
+      <ol>
+        <li>The page loads. Only the menu is visible.</li>
+        <li>Click start: <code>start()</code> shows the game, saves the time, places the target.</li>
+        <li>Click the target: <code>targetClick()</code> lowers the counter and moves the target.</li>
+        <li>Repeat 30 times.</li>
+        <li>At 0 remaining, <code>showResult()</code> hides the game and shows the time and average.</li>
+      </ol>
+    </section>
+
+    <section id="improve">
+      <h2><span class="n">11</span>Limits and next steps</h2>
+      <p>This solution works for one round. Known gaps, which make good exercises:</p>
+      <div class="note warn"><b>No restart</b>After the result screen there is no way to play again. A restart would also need to reset <code>click_remaining</code> to 30 and the "Remaining" text, because those are never reset today.</div>
+      <ul>
+        <li>The number 30 is written in several places. Store it in one constant (for example <code>TOTAL_TARGETS</code>) and use it everywhere.</li>
+        <li>The target can be clicked before <code>start()</code> runs only if the game screen is visible, so this is safe now, but a start-state flag would make that explicit.</li>
+        <li>Track misses by listening for clicks on <code>#game-area</code> as well.</li>
+        <li>Save the best time with <code>localStorage</code>.</li>
+        <li>Add a timer that counts up during the game.</li>
+      </ul>
+    </section>
+
+    <div class="pager">
+      <a href="../solution/">Play the solution</a>
+      <a href="../">Back to the challenge</a>
+    </div>
+  </main>
+</div>
+
+<script src="../../../shared/site.js"></script>
+</body>
+</html>

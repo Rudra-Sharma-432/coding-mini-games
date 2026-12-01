@@ -1,0 +1,101 @@
+/* mini-games universal theme. Link from every page:
+   root: shared/theme.css | challenge: ../../shared/theme.css | solution-guide: ../../../shared/theme.css */
+:root{
+  --bg:#0f1419; --panel:#161d26; --panel-2:#1c2530; --line:#2a3644;
+  --text:#d8e0ea; --muted:#8c9bad; --accent:#3796f0; --accent-soft:#3796f022;
+  --easy:#4cc38a; --medium:#e8b54a; --hard:#ef6b6b; --code-bg:#0b1016;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code{font-family:var(--mono);font-size:.9em;background:var(--panel-2);padding:1px 6px;border-radius:4px}
+p{margin-bottom:14px} ul,ol{margin:0 0 14px 22px} li{margin-bottom:6px}
+
+/* Header: brand, breadcrumb, page tabs */
+.topbar{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line);
+  display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 20px}
+.topbar a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:6px;font-size:14px}
+.topbar a:hover{background:var(--panel-2);color:var(--text)}
+.topbar a.current{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.topbar .brand{color:var(--text);font-weight:700;margin-right:auto;font-family:var(--mono)}
+
+/* Page shells */
+.container{max-width:860px;margin:0 auto;padding:36px 20px 80px}
+.layout{max-width:1100px;margin:0 auto;padding:32px 20px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+.layout main{max-width:760px}
+@media (max-width:820px){.layout{grid-template-columns:1fr}.toc{position:static!important}}
+.toc{position:sticky;top:84px;align-self:start;font-size:14px}
+.toc p{color:var(--muted);margin-bottom:8px}
+.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 0 4px 12px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--text);border-left-color:var(--accent)}
+
+/* Headings and intro */
+h1{font-size:2.1rem;line-height:1.2;margin-bottom:10px}
+.lead{color:var(--muted);font-size:1.05rem;margin-bottom:20px}
+main section{margin-top:48px}
+h2{font-size:1.4rem;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h2 .n{color:var(--accent);font-family:var(--mono);margin-right:10px}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.crumbs{color:var(--muted);font-size:14px;margin-bottom:18px}
+.crumbs a{text-decoration:none}
+
+/* Badges: .tag is neutral; difficulty tags use .easy .medium .hard */
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tag{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:2px 10px;font-size:13px;color:var(--muted)}
+.tag.easy{color:var(--easy);border-color:var(--easy)} .tag.medium{color:var(--medium);border-color:var(--medium)} .tag.hard{color:var(--hard);border-color:var(--hard)}
+
+/* Callouts */
+.note{border-left:3px solid var(--accent);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.note.warn{border-left-color:var(--medium)} .note.danger{border-left-color:var(--hard)}
+.note b{display:block;margin-bottom:2px}
+
+/* Code blocks (copy button handled by site.js) */
+.code{margin:16px 0;border:1px solid var(--line);border-radius:8px;background:var(--code-bg);overflow:hidden}
+.code header{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);font:13px var(--mono);color:var(--muted)}
+.code button,.btn{background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font:12px var(--sans);cursor:pointer}
+.code button:hover,.btn:hover{border-color:var(--accent)}
+.btn{font-size:14px;padding:8px 16px;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#06121f;font-weight:600}
+pre{overflow-x:auto;padding:14px 16px;font:13.5px/1.6 var(--mono);color:#cfe3f7}
+
+/* Tables and filters */
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+td small{display:block;color:var(--muted)}
+tr.row:hover{background:var(--panel)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font:14px var(--sans)}
+
+/* Checklist with progress (saved per page by site.js) */
+.progress{height:6px;background:var(--panel-2);border-radius:3px;overflow:hidden;margin:6px 0 12px}
+.progress i{display:block;height:100%;width:0;background:var(--easy);transition:width .2s}
+.checklist{list-style:none;margin:0}
+.checklist li{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+.checklist label{display:flex;gap:12px;cursor:pointer}
+.checklist input{margin-top:6px;accent-color:var(--accent)}
+.checklist input:checked+span{color:var(--muted);text-decoration:line-through}
+
+/* Search chips: click to copy */
+.chips{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-bottom:14px}
+.chip{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font:13px var(--mono);cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--accent)}
+.links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* Walkthrough diagram cards */
+.diagram{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+@media (max-width:560px){.diagram{grid-template-columns:1fr}}
+.diagram div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.diagram b{display:block;color:var(--accent);margin-bottom:4px}
+.diagram span{font-size:14px;color:var(--muted)}
+
+/* Previous / next */
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px;flex-wrap:wrap}
+.pager a{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:12px 18px;text-decoration:none}
+.pager a:hover{border-color:var(--accent)}

@@ -1,45 +1,39 @@
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mini Games | Programming Challenges</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-    <header>
-        <h2>mini-games</h2>
-        <span>Programming Practice</span>
-    </header>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Mini Games | Programming Challenges</title>
+        <link rel="stylesheet" href="shared/theme.css">
+    </head>
 
-    <main>
-        <section class="intro">
+    <body>
+        <nav class="topbar" aria-label="Site">
+            <a class="brand" href="./">mini-games</a>
+            <a class="current" href="./" aria-current="page">Problem set</a>
+        </nav>
+
+        <div class="container">
             <h1>Programming Challenges</h1>
-            <p>Choose a challenge and build something yourself.</p>
-        </section>
+            <p class="lead">Choose a challenge and build something yourself. Read the brief, attempt it, then compare
+                with the solution and its guide.</p>
 
-        <section class="filters">
-            <input type="search" placeholder="Search challenges...">
+            <div class="filters">
+                <select id="lang" aria-label="Language">
+                    <option value="">All languages</option>
+                    <option>JavaScript</option>
+                    <option>Python</option>
+                </select>
+                <select id="diff" aria-label="Difficulty">
+                    <option value="">All difficulties</option>
+                    <option>Easy</option>
+                    <option>Medium</option>
+                    <option>Hard</option>
+                </select>
+            </div>
 
-            <select>
-                <option value="">All Languages</option>
-                <option>JavaScript</option>
-                <option>Python</option>
-            </select>
-
-            <select>
-                <option value="">All Difficulties</option>
-                <option>Easy</option>
-                <option>Medium</option>
-                <option>Hard</option>
-            </select>
-        </section>
-
-        <section class="problems">
-            <h3>Problem Set</h3>
-
+            <h2>Problem Set</h2>
             <table>
                 <thead>
                     <tr>
@@ -49,36 +43,39 @@
                         <th>Language</th>
                     </tr>
                 </thead>
-
-                <tbody>
-                    <tr>
+                <tbody id="rows">
+                    <tr class="row" data-lang="JavaScript" data-diff="Easy">
                         <td>001</td>
-                        <td>
-                            <a href="./web/01_aim-trainer/">
-                                Aim Trainer
-                            </a>
-                            <small>Build a reaction and aiming game.</small>
-                        </td>
-                        <td class="easy">Easy</td>
+                        <td><a href="web/01_aim-trainer/">Aim Trainer</a><small>Build a reaction and aiming
+                                game.</small></td>
+                        <td><span class="tag easy">Easy</span></td>
                         <td>JavaScript</td>
                     </tr>
-
-                    <tr>
+                    <tr class="row" data-lang="Python" data-diff="Easy">
                         <td>002</td>
-                        <td>
-                            <a href="./python/01_number-guessing/">
-                                Number Guessing
-                            </a>
-                            <small>Create a number guessing game.</small>
-                        </td>
-                        <td class="easy">Easy</td>
+                        <td><a href="python/01_number-guessing/">Number Guessing</a><small>Create a number guessing
+                                game.</small></td>
+                        <td><span class="tag easy">Easy</span></td>
                         <td>Python</td>
                     </tr>
                 </tbody>
             </table>
-        </section>
-    </main>
+            <p id="empty" class="note" hidden>No challenges match these filters.</p>
+        </div>
 
-    <script src="main.js"></script>
-</body>
+        <script>
+            // To add a challenge, copy one <tr class="row"> above and change its values.
+            var lang = document.getElementById("lang"), diff = document.getElementById("diff");
+            function filter() {
+                var shown = 0;
+                document.querySelectorAll("#rows .row").forEach(function (r) {
+                    var ok = (!lang.value || r.dataset.lang === lang.value) && (!diff.value || r.dataset.diff === diff.value);
+                    r.hidden = !ok; if (ok) shown++;
+                });
+                document.getElementById("empty").hidden = shown > 0;
+            }
+            lang.addEventListener("change", filter); diff.addEventListener("change", filter);
+        </script>
+    </body>
+
 </html>
