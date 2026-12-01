@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <!-- Makes sure the game scales properly on mobile and desktop screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aim Trainer</title>
+
+    <!-- Connects the CSS file to style the page -->
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+
+    <main>
+
+      <!-- START SCREEN: Visible when the page first loads -->
+      <div id="menu">
+        <h1>AIM TRAINER</h1>
+        <p>click 30 targets as fast as possible.</p>
+        
+        <!-- Clicking this circle runs the start() function in JavaScript -->
+        <button onclick="start()"></button>
+      </div>
+
+      <!-- GAME SCREEN: Starts with the "hidden" class so it stays invisible until the game starts -->
+      <div id="game" class="hidden">
+
+        <!-- Top bar showing score and timer -->
+        <div id="game-info">
+          <p>Remaining 30</p>
+        </div>
+        
+        <!-- The playable box where the target moves around -->
+        <div id="game-area">
+          <!-- The clickable target; runs targetClick() every time you hit it -->
+          <button class="target" onclick="targetClick()"></button>
+        </div>
+      </div>
+
+      <!-- END SCREEN: Hidden until all 30 targets are clicked -->
+      <div id="result" class="hidden">
+        <p>clicked 30 target(s) in `n` seconds</p>
+        <p>average clicking speed : `r`</p>
+      </div>
+
+    </main>
+
+    <!-- Connects the JavaScript file (placed at the bottom so HTML loads first) -->
+    <script src="main.js"></script>
+  </body>
+
+</html>

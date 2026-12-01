@@ -1,0 +1,91 @@
+/* The '*' selects EVERY element on the page to remove default browser spacing */
+* {
+  padding: 0;
+  margin: 0;
+  /* Makes padding and borders stay inside the element's width/height */
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #3796f0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+  /* 100vh and 100vw make the container fill 100% of the screen height and width */
+  height: 100vh;
+  width: 100vw;
+  /* Acts as an anchor point for positioned elements inside it */
+  position: relative;
+}
+
+/* Styles both the start menu box and the final result box */
+#menu, #result {
+  /* Moves the top-left corner of the box to the exact center of the screen */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* Shifts the box back by half its own size so it is dead-center */
+  transform: translate(-50%, -50%);
+
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+#menu p {
+  margin-bottom: 30px;
+}
+
+#game {
+  width: 100vw;
+  height: 100vh;
+  /* Stacks the top info bar and the game area vertically */
+  display: flex;
+  flex-direction: column;
+}
+
+#game-info {
+  background-color: aliceblue;
+  padding: 30px;
+  text-align: center;
+}
+
+#game-info p {
+  font-weight: bolder;
+  font-size: large;
+}
+
+#game-area {
+  /* Fills all remaining space below the top info bar */
+  height: 100%;
+  /* Keeps the target positioned relative to this box, not the whole screen */
+  position: relative;
+  padding: 50px;
+}
+
+/* Styles all buttons (both the start button and the game target) */
+button {
+  border: none;
+  height: 100px;
+  width: 100px;
+  /* Turns a square button into a perfect circle */
+  border-radius: 50%;
+  color: rgb(196, 236, 255);
+  /* Changes the mouse arrow to a pointer hand on hover */
+  cursor: pointer;
+}
+
+.target {
+  /* Allows JavaScript to freely move the target using 'top' and 'left' */
+  position: absolute;
+  /* Centers the target directly on its X and Y coordinates */
+  transform: translate(-50%, -50%);
+}
+
+/* Utility class used by JavaScript to hide screens */
+.hidden {
+  /* '!important' forces this rule to override 'display: flex' on #game */
+  display: none !important;
+}
